@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UMSU Medan | Proyek Mahasiswa</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0A2472; --jingga:#7EC4FF; --emas:#D9EEFF; --surya:#fff1b8; --jendela:#7c97d1; --langit:linear-gradient(#2f86c5,#7EC4FF 55%,#d9f1ff); }
+  [data-bs-theme=dark] { --surya:#e8eeff; --jendela:#ffd45c; --langit:linear-gradient(#041521,#0d3b5c 70%,#2b76a6); }
+  body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+  h1,h2,.angka { font-weight:800; letter-spacing:-.02em; }
+  section { scroll-margin-top:70px; }
+  .navbar, .pmb { background:var(--navy); color:#fff; }
+  .hero { background:var(--langit); min-height:90vh; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; color:#fff; }
+  .hero h1 { font-size:clamp(2.6rem,7vw,5.2rem); line-height:1.05; text-shadow:0 4px 30px #0A2472aa; }
+  .surya { position:absolute; right:14%; bottom:22%; width:clamp(90px,15vw,180px); aspect-ratio:1; border-radius:50%; background:var(--surya); box-shadow:0 0 90px 35px var(--surya); animation:terbit 2.5s ease-out both; }
+  @keyframes terbit { from { transform:translateY(300px); opacity:0; } }
+  .hero svg { position:relative; width:100%; height:clamp(170px,34vh,320px); display:block; }
+  .isi { position:relative; z-index:2; }
+  .btn-jingga { background:var(--jingga); color:#06263d; font-weight:800; }
+  .btn-jingga:hover { background:var(--emas); color:#06263d; }
+  .angka { font-size:clamp(2rem,5vw,3.2rem); color:#0E47A1; }
+  .prodi { transition:transform .2s, border-color .2s; }
+  .prodi:hover { transform:translateY(-8px); border-color:var(--jingga); }
+  .berita { min-height:300px; }
+  @media (prefers-reduced-motion:reduce) { .surya { animation:none; } .prodi { transition:none; } }
+  body{background:#F5F8FC} [data-bs-theme=dark] body{background:#081b29}
+  .hero .isi{text-align:center}.hero .isi h1,.hero .isi p{margin-inline:auto}
+  .muncul{opacity:0;transform:translateY(24px);transition:.6s}.muncul.tampil{opacity:1;transform:none}
+  .isi{animation:masuk 1s ease-out}@keyframes masuk{from{opacity:0;transform:translateY(30px)}}
+  .hias{position:absolute;width:260px;height:260px;border:30px solid #fff2;border-radius:50%;left:-90px;top:20%}
+  .lunak{background:#D9EEFF55} [data-bs-theme=dark] .angka{color:#7EC4FF}
+  #atas{position:fixed;left:16px;bottom:16px;display:none;z-index:9}
+  section[id]{scroll-margin-top:70px}
+  @media(prefers-reduced-motion:reduce){.isi{animation:none}.muncul{opacity:1;transform:none;transition:none}}
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+body,[data-bs-theme=dark] body{background:#0A2472}
+[data-bs-theme=light] body{background:#D9EEFF}
+[data-bs-theme=dark]{--bs-body-bg:#0A2472;--bs-tertiary-bg:#0E47A1}
+[data-bs-theme=light]{--bs-body-bg:#D9EEFF;--bs-tertiary-bg:#c2e2fc}
+.lunak,section:nth-of-type(even){background:#0E47A1}
+[data-bs-theme=light] .lunak,[data-bs-theme=light] section:nth-of-type(even){background:#b9ddfb}
+[data-bs-theme=dark] .card,[data-bs-theme=dark] .list-group-item,[data-bs-theme=dark] .accordion-item,[data-bs-theme=dark] .modal-content{background-color:#1255B5;color:#fff}
+[data-bs-theme=light] .card,[data-bs-theme=light] .list-group-item{background-color:#eaf5ff}
+[data-bs-theme=dark] .text-primary,[data-bs-theme=dark] .text-body-secondary{color:#D9EEFF!important}
+</style>
+<style>
+[data-bs-theme=dark] body{background:linear-gradient(160deg,#0A2472,#0E47A1 30%,#0b2f85 55%,#1565C0 80%,#0A2472)}
+[data-bs-theme=light] body{background:linear-gradient(160deg,#D9EEFF,#a9d6fb 35%,#D9EEFF 60%,#7EC4FF)}
+main section,main section.lunak{background:transparent!important}
+main section:nth-of-type(even){background:linear-gradient(135deg,#7EC4FF33,#0E47A100 45%,#7EC4FF26)!important}
+.card{border:1px solid #7EC4FF66;transition:.3s}
+[data-bs-theme=dark] .card{background:linear-gradient(145deg,#1E6FD0,#0E47A1 55%,#0A2F7A)}
+[data-bs-theme=light] .card{background:linear-gradient(145deg,#ffffff,#cfe8fd)}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #0005}
+.navbar,footer.pmb{background:linear-gradient(90deg,#0A2472,#0E47A1 60%,#1976D2)!important}
+.btn-jingga,.btn-primary{background:linear-gradient(90deg,#7EC4FF,#D9EEFF)!important;color:#0A2472!important;border:0}
+main h2::after{content:"";display:block;width:80px;height:4px;margin-top:8px;border-radius:4px;background:linear-gradient(90deg,#7EC4FF,#D9EEFF00)}
+</style>
+<style>
+.btn-jingga,.btn-primary{background:linear-gradient(90deg,#FFC928,#FFE082)!important;color:#0A2472!important}
+main h2::after{background:linear-gradient(90deg,#FFC928,#FFC92800)}
+.navbar{border-bottom:3px solid #FFC928}
+</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#menu" data-bs-offset="100">
+
+<nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">UMSU</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto me-3">
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Profil</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="#profil">Sejarah, visi, misi</a></li><li><a class="dropdown-item" href="#sambutan">Pimpinan</a></li></ul></li>
+<li><a class="nav-link" href="#program">Akademik</a></li><li><a class="nav-link" href="#mahasiswa">Kemahasiswaan</a></li><li><a class="nav-link" href="#prestasi">Prestasi</a></li><li><a class="nav-link" href="#kabar">Berita</a></li><li><a class="nav-link" href="#kontak">Kontak</a></li></ul>
+      <button id="tombolTema" class="btn btn-outline-light btn-sm me-2"></button>
+      <button class="btn btn-jingga btn-sm" data-bs-toggle="modal" data-bs-target="#daftar">Daftar</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="surya"></div><div class="hias"></div>
+  <div class="container isi pt-5">
+    <h1 class="col-lg-9">Universitas Muhammadiyah Sumatera Utara</h1>
+    <p class="fs-5 col-lg-6">Kampus Muhammadiyah di Medan, berdiri sejak 1957.</p>
+    <a class="btn btn-jingga btn-lg me-2 mb-2" href="#program">Jelajahi Kampus</a><a class="btn btn-outline-light btn-lg mb-2" href="#profil">Tentang Kami</a>
+  </div>
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#0A2472">
+      <path d="M180 170h260v120H180zM760 170h260v120H760zM440 110h320v180H440zM420 115 600 40l180 75zM597 5h5v40h-5z"/>
+      <path d="M0 270Q150 230 300 265T600 260T900 265T1200 245V300H0Z"/>
+    </g>
+    <path d="M601 6h36l-10 10 10 10h-36Z" fill="#7EC4FF"/>
+    <g id="jendela" style="fill:var(--jendela)"></g>
+  </svg>
+</header>
+
+<main>
+  <div class="container py-5">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3"><div class="angka">1957</div>Tahun berdiri</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="9">0</div>Fakultas</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="3">0</div>Lokasi kampus</div>
+      <div class="col-6 col-md-3"><div class="angka" data-n="8">0</div>Prodi magister</div>
+    </div>
+  </div>
+
+  <section id="profil" class="py-5 muncul "><div class="container"><h2 class="mb-4">Profil UMSU</h2><p>UMSU didirikan di Medan pada 27 Februari 1957. Berawal dari Fakultas Falsafah dan Hukum Islam Muhammadiyah (FAFHIM), lalu menjadi Perguruan Tinggi Muhammadiyah Sumatera Utara pada 1968.</p>
+<ul class="nav nav-tabs"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#vi">Visi</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mi">Misi</button></li></ul>
+<div class="tab-content pt-3"><div class="tab-pane fade show active" id="vi">Menjadi perguruan tinggi yang unggul dalam membangun peradaban bangsa dengan mengembangkan ilmu pengetahuan, teknologi, dan sumber daya manusia berdasarkan Al-Islam dan Kemuhammadiyahan.</div>
+<div class="tab-pane fade" id="mi"><ul class="list-group"><li class="list-group-item">Pendidikan dan pengajaran</li><li class="list-group-item">Penelitian serta pengembangan ilmu dan teknologi</li><li class="list-group-item">Pengabdian dan pemberdayaan masyarakat</li></ul><small>Ketiganya berdasarkan Al-Islam dan Kemuhammadiyahan.</small></div></div></div></section>
+<section id="sambutan" class="py-5 muncul lunak"><div class="container"><h2 class="mb-4">Pimpinan universitas</h2><div class="card p-4"><div class="d-flex gap-3 align-items-center"><i class="bi bi-person-circle display-4"></i><div><h3 class="h5 mb-0">Prof. Dr. Akrim, M.Pd.</h3><span class="badge text-bg-primary">Rektor 2026–2030</span></div></div>
+<div class="alert alert-info mt-3 mb-0">Teks sambutan resmi belum dicantumkan. Arah kepemimpinan yang diberitakan: kampus digital berkelas dunia, unggul dalam riset dan inovasi.</div></div></div></section>
+<section id="program" class="container py-4">
+    <h2>Pilih program studimu</h2>
+    <div class="nav nav-pills my-3" id="filter">
+      <button class="nav-link active" data-f="semua">Semua</button>
+      <button class="nav-link" data-f="tek">Teknologi</button>
+      <button class="nav-link" data-f="eko">Ekonomi dan syariah</button>
+      <button class="nav-link" data-f="sos">Sosial dan pendidikan</button>
+    </div>
+    <div class="row g-4" id="kartu"></div>
+  </section>
+
+  <section id="mahasiswa" class="py-5 muncul "><div class="container"><h2 class="mb-4">Kehidupan mahasiswa</h2><div class="row g-4"><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-trophy fs-2 text-primary"></i><h3 class="h5 mt-2">Olahraga</h3><p class="mb-0">UKM Tapak Suci aktif di kejuaraan pencak silat.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-music-note-beamed fs-2 text-primary"></i><h3 class="h5 mt-2">Seni</h3><p class="mb-0">Mahasiswa berkompetisi di ajang seni seperti Peksiminas.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-book fs-2 text-primary"></i><h3 class="h5 mt-2">Keagamaan</h3><p class="mb-0">Pembinaan tilawah dan keikutsertaan di MTQ.</p></div></div></div></div></section>
+<section id="fasilitas" class="py-5 muncul lunak"><div class="container"><h2 class="mb-4">Fasilitas kampus</h2><div class="row g-4"><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-pc-display fs-2 text-primary"></i><h3 class="h5 mt-2">Laboratorium</h3><p class="mb-0">Laboratorium fakultas dan pusat komputer.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-moon-stars fs-2 text-primary"></i><h3 class="h5 mt-2">Masjid</h3><p class="mb-0">Masjid Taqwa di lingkungan kampus.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-broadcast fs-2 text-primary"></i><h3 class="h5 mt-2">Radio kampus</h3><p class="mb-0">Radio dakwah dan auditorium.</p></div></div></div></div></section>
+<section id="prestasi" class="py-5 muncul "><div class="container"><h2 class="mb-4">Prestasi mahasiswa</h2><div class="row g-4"><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-lightbulb fs-2 text-primary"></i><h3 class="h5 mt-2">Inovasi, Des 2026</h3><p class="mb-0">Tim NexaTraffic (FEB) juara di North Sumatera Innovation Day.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-award fs-2 text-primary"></i><h3 class="h5 mt-2">Seni, Okt 2026</h3><p class="mb-0">Syifa Ramadhani (FISIP) juara 3 vokal pop Peksiminas XVIII.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-controller fs-2 text-primary"></i><h3 class="h5 mt-2">Esports, Agu 2026</h3><p class="mb-0">Najmi Iqsa (FIKTI) juara 1 Kapolda Cup Sumut.</p></div></div></div></div></section>
+<section id="kabar" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h2>Berita kampus</h2>
+        <div id="geser" class="carousel slide rounded-4 overflow-hidden text-white" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#0A2472,#3b63c4)"><h3>Expert Talk Sumut Economy Outlook 2027</h3><p>15 Desember 2026. FEB UMSU menghadirkan pembicara dari BI dan Bappeda. Sumber: umsu.ac.id</p></div></div>
+            <div class="carousel-item"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#14608f,#3b9fd4)"><h3>Kolaborasi pertanian dan energi terbarukan</h3><p>Desember 2026. PT Agrinas Palma Nusantara menggandeng UMSU. Sumber: umsu.ac.id</p></div></div>
+            <div class="carousel-item"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#1d5c86,#57b2e3)"><h3>FH UMSU menggelar pendadaran</h3><p>23 Desember 2026. Evaluasi dan penguatan kompetensi mahasiswa hukum. Sumber: fahum.umsu.ac.id</p></div></div>
+          </div>
+          <button class="carousel-control-prev" data-bs-target="#geser" data-bs-slide="prev" aria-label="Sebelumnya"><span class="carousel-control-prev-icon"></span></button>
+          <button class="carousel-control-next" data-bs-target="#geser" data-bs-slide="next" aria-label="Berikutnya"><span class="carousel-control-next-icon"></span></button>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <h2>Agenda</h2>
+        <div class="accordion" id="agenda">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#a1">23 Desember 2026: Pendadaran FH</button></h3><div id="a1" class="accordion-collapse collapse show" data-bs-parent="#agenda"><div class="accordion-body">Kegiatan pendadaran mahasiswa Fakultas Hukum.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2">22 Desember 2026: Webinar nasional</button></h3><div id="a2" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Webinar Fakultas Hukum dan PUSKASI UMSU tentang pendidikan Pancasila.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a3">Pendaftaran mahasiswa baru</button></h3><div id="a3" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Cek jadwal resmi di umsu.ac.id.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="galeri" class="py-5 muncul lunak"><div class="container"><h2 class="mb-4">Galeri ilustrasi</h2><div class="row g-3"><div class="col-6 col-md-3"><button class="btn w-100 py-5 text-white" style="background:linear-gradient(135deg,#0A2472,#0E47A1)" data-bs-toggle="tooltip" title="Ilustrasi Wisuda"><i class="bi bi-mortarboard display-5"></i><br>Wisuda</button></div><div class="col-6 col-md-3"><button class="btn w-100 py-5 text-white" style="background:linear-gradient(135deg,#0A2472,#0E47A1)" data-bs-toggle="tooltip" title="Ilustrasi Organisasi"><i class="bi bi-people display-5"></i><br>Organisasi</button></div><div class="col-6 col-md-3"><button class="btn w-100 py-5 text-white" style="background:linear-gradient(135deg,#0A2472,#0E47A1)" data-bs-toggle="tooltip" title="Ilustrasi Riset"><i class="bi bi-cpu display-5"></i><br>Riset</button></div><div class="col-6 col-md-3"><button class="btn w-100 py-5 text-white" style="background:linear-gradient(135deg,#0A2472,#0E47A1)" data-bs-toggle="tooltip" title="Ilustrasi Pengabdian"><i class="bi bi-heart display-5"></i><br>Pengabdian</button></div></div></div></section>
+<section id="cerita" class="py-5 muncul "><div class="container"><h2 class="mb-4">Cerita mahasiswa</h2><p><span class="badge text-bg-secondary">Contoh ilustrasi, bukan testimoni asli</span></p><div class="row g-4"><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-chat-quote fs-2 text-primary"></i><h3 class="h5 mt-2">Mahasiswa teknologi</h3><p class="mb-0">Belajar lewat proyek membuat saya berani mencoba.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-chat-quote fs-2 text-primary"></i><h3 class="h5 mt-2">Mahasiswa ekonomi</h3><p class="mb-0">Organisasi melatih saya bekerja dalam tim.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-chat-quote fs-2 text-primary"></i><h3 class="h5 mt-2">Mahasiswa pendidikan</h3><p class="mb-0">Praktik mengajar membuat saya lebih percaya diri.</p></div></div></div></div></section>
+</main>
+
+<footer id="kontak" class="pmb py-5"><div class="container"><div class="row g-4"><div class="col-md-5"><h2 class="h4">UMSU</h2><p>Perguruan tinggi Muhammadiyah di Medan, berdiri sejak 1957.</p></div>
+<div class="col-md-3"><a class="d-block link-light" href="#profil">Profil</a><a class="d-block link-light" href="#program">Akademik</a><a class="d-block link-light" href="#kabar">Berita</a></div>
+<div class="col-md-4"><i class="bi bi-geo-alt"></i> Jl. Kapten Mukhtar Basri No. 3, Medan 20238<br><i class="bi bi-telephone"></i> (061) 6622400<br><i class="bi bi-globe"></i> <a class="link-light" href="https://umsu.ac.id">umsu.ac.id</a><br>
+<button class="btn btn-outline-light btn-sm mt-2" data-bs-toggle="offcanvas" data-bs-target="#sos">Media sosial</button></div></div><hr>© 2026 · Dibuat oleh <strong>Aulia Kartika Chandra Yani</strong> · Proyek tugas, bukan situs resmi UMSU.</div></footer>
+<div class="offcanvas offcanvas-bottom" id="sos" tabindex="-1"><div class="offcanvas-header"><h3 class="h5">Media sosial</h3><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div><div class="offcanvas-body">Tautan akun resmi belum diverifikasi. Lihat di <a href="https://umsu.ac.id">umsu.ac.id</a>.</div></div>
+<a id="atas" class="btn btn-primary" href="#" aria-label="Ke atas"><i class="bi bi-arrow-up"></i></a>
+
+<div class="modal fade" id="info" tabindex="-1" aria-labelledby="namaProdi" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h3 class="modal-title fs-5" id="namaProdi"></h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body" id="prospek"></div>
+    <div class="modal-footer"><button class="btn btn-jingga" data-bs-toggle="modal" data-bs-target="#daftar">Daftar di prodi ini</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="daftar" tabindex="-1" aria-labelledby="judulDaftar" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="formDaftar" novalidate>
+    <div class="modal-header"><h3 class="modal-title fs-5" id="judulDaftar">Pendaftaran mahasiswa baru</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body">
+      <label class="form-label" for="nama">Nama lengkap</label><input class="form-control mb-3" id="nama" required>
+      <label class="form-label" for="email">Email</label><input class="form-control mb-3" id="email" type="email" required>
+      <label class="form-label" for="pilih">Program studi</label><select class="form-select" id="pilih" required></select>
+    </div>
+    <div class="modal-footer"><button class="btn btn-jingga">Kirim pendaftaran</button></div>
+  </form></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast" id="toast" role="status"><div class="toast-body">Formulir sudah lengkap. Ini simulasi, data tidak dikirim.</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+// Data program studi: [kelompok, ikon, nama, deskripsi, prospek]
+const prodi = [
+  ['tek','💻','Sistem Informasi','Fakultas Ilmu Komputer dan Teknologi Informasi.','Analis sistem, pengembang aplikasi'],
+  ['tek','🌱','Agroteknologi','Fakultas Pertanian.','Agronom, pengelola kebun'],
+  ['tek','🩺','Kedokteran','Fakultas Kedokteran.','Dokter'],
+  ['eko','🧾','Akuntansi','Fakultas Ekonomi dan Bisnis.','Akuntan, auditor'],
+  ['eko','🕌','Perbankan Syariah','Fakultas Agama Islam.','Praktisi keuangan syariah'],
+  ['sos','⚖️','Ilmu Hukum','Fakultas Hukum.','Advokat, konsultan hukum'],
+  ['sos','🏛️','Administrasi Publik','Fakultas Ilmu Sosial dan Ilmu Politik.','Aparatur, analis kebijakan'],
+  ['sos','📚','Pendidikan Matematika','Fakultas Keguruan dan Ilmu Pendidikan.','Guru, penulis bahan ajar']
+];
+
+// Kartu program studi dan filter
+function tampil(f) {
+  $('kartu').innerHTML = prodi.map((p, i) => ({ p, i })).filter(({ p }) => f === 'semua' || p[0] === f).map(({ p, i }) => `
+    <div class="col-sm-6 col-lg-4"><button class="card prodi h-100 w-100 text-start p-4" data-i="${i}" data-bs-toggle="modal" data-bs-target="#info">
+      <i class="bi bi-mortarboard fs-1"></i><span class="h4 d-block mt-3">${p[2]}</span><span>${p[3]}</span>
+    </button></div>`).join('');
+}
+$('filter').onclick = e => {
+  const tombol = e.target.closest('[data-f]');
+  if (!tombol) return;
+  for (const b of $('filter').children) b.classList.toggle('active', b === tombol);
+  tampil(tombol.dataset.f);
+};
+$('kartu').onclick = e => {
+  const kartu = e.target.closest('[data-i]');
+  if (!kartu) return;
+  const p = prodi[kartu.dataset.i];
+  $('namaProdi').textContent = p[2];
+  $('prospek').textContent = 'Prospek karier: ' + p[4] + '.';
+  $('pilih').value = p[2];
+};
+$('pilih').innerHTML = '<option value="">Pilih program studi</option>' + prodi.map(p => `<option>${p[2]}</option>`).join('');
+
+// Jendela gedung
+let jendela = '';
+[[200,190,7,2,34], [780,190,7,2,34], [465,135,8,3,37]].forEach(([x, y, kolom, baris, jarak]) => {
+  for (let i = 0; i < kolom; i++)
+    for (let j = 0; j < baris; j++)
+      jendela += `<rect x="${x + i * jarak}" y="${y + j * 36}" width="16" height="22" rx="8"/>`;
+});
+$('jendela').innerHTML = jendela;
+
+// Angka berjalan saat terlihat di layar
+const amati = new IntersectionObserver(daftar => daftar.forEach(d => {
+  if (!d.isIntersecting) return;
+  amati.unobserve(d.target);
+  const el = d.target, mulai = performance.now();
+  const jalan = t => {
+    const k = Math.max(0, Math.min((t - mulai) / 1400, 1));
+    el.textContent = Math.round(el.dataset.n * k).toLocaleString('id-ID') + (el.dataset.s || '');
+    if (k < 1) requestAnimationFrame(jalan);
+  };
+  requestAnimationFrame(jalan);
+}));
+document.querySelectorAll('[data-n]').forEach(el => amati.observe(el));
+
+// Formulir pendaftaran
+$('formDaftar').onsubmit = e => {
+  e.preventDefault();
+  const form = e.target;
+  if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+  bootstrap.Modal.getInstance($('daftar')).hide();
+  form.reset();
+  form.classList.remove('was-validated');
+  bootstrap.Toast.getOrCreateInstance($('toast')).show();
+};
+
+// Mode pagi / malam
+function aturTema(mode) {
+  document.documentElement.dataset.bsTheme = mode;
+  $('tombolTema').textContent = mode === 'dark' ? 'Terang' : 'Gelap';
+}
+$('tombolTema').onclick = () => aturTema(document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark');
+aturTema('dark');
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(e=>new bootstrap.Tooltip(e));
+const muncul=new IntersectionObserver(d=>d.forEach(x=>x.isIntersecting&&x.target.classList.add('tampil')),{threshold:.05});
+document.querySelectorAll('.muncul').forEach(e=>muncul.observe(e));
+addEventListener('scroll',()=>$('atas').style.display=scrollY>500?'block':'none');
+document.querySelectorAll('#menu a[href^="#"]:not(.dropdown-toggle)').forEach(a=>a.addEventListener('click',()=>bootstrap.Collapse.getInstance($('menu'))?.hide()));
+tampil('semua');
+</script>
+</body>
+</html>
